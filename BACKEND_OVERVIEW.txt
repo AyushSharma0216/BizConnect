@@ -1,0 +1,69 @@
+BACKEND OVERVIEW FOR CLASS TEST
+=============================
+
+This document provides a comprehensive overview of the backend architecture of your Entrepreneur Project. Use this to study for your class test.
+
+1. TECH STACK (The "What")
+--------------------------
+Your backend is built using the MERN Stack (specifically the Node.js + Express.js + MongoDB part).
+
+- Runtime Environment: Node.js (executes JavaScript on the server).
+- Web Framework: Express.js (handles routing, middleware, and HTTP requests).
+- Database: MongoDB (NoSQL database).
+- ODM (Object Data Modeling): Mongoose (defines schemas and models for interacting with MongoDB).
+- Authentication: JWT (JSON Web Tokens) for session management and Bcryptjs for password hashing. Google Auth Library for Google Sign-In.
+
+2. PROJECT STRUCTURE (The "Where")
+----------------------------------
+The backend code is located in the "server" directory.
+
+Key Files & Folders:
+
+* server/src/index.js: The Entry Point.
+  - Connects to the database (mongoose.connect).
+  - Sets up middleware (cors, express.json).
+  - Defines the main API routes (e.g., app.use("/auth", authRoutes)).
+  - Starts the server (app.listen).
+
+* server/src/routes/: Contains the App Logic.
+  - Unlike some strict MVC frameworks, your project uses a "Route-Controller" pattern where the business logic is written directly inside the route files.
+  - Example: auth.js handles login/register logic inside router.post(...).
+
+* server/src/models/: Defines the Database Schema.
+  - Describes how data looks (e.g., a User has a name, email, passwordHash).
+
+3. KEY CONCEPTS TO KNOW (The "How")
+-----------------------------------
+
+A. REST API Architecture
+Your backend exposes a REST API. The frontend (React) communicates with the backend by sending HTTP requests to these endpoints.
+- POST /auth/login: Sends email/password, receives a Token.
+- GET /users: Fetches a list of users.
+- POST /posts: Creates a new community post.
+
+B. Middleware
+Functions that run *before* the request reaches the final route handler.
+- CORS: Allows your frontend (running on a different port) to talk to the backend.
+- express.json(): Parses incoming JSON data from request bodies so you can use req.body.
+- Helmet: Adds security headers.
+
+C. Authentication Flow
+1. Register: User sends data -> Server hashes password (bcrypt) -> Saves to DB.
+2. Login: User sends data -> Server compares password (bcrypt) -> If match, Server signs a JWT -> Sends token to client.
+3. Protected Routes: Client sends token in headers -> Server verifies token -> Grants access.
+
+4. "WHAT DO I HAVE TO DO?" (For your test)
+------------------------------------------
+If asked about your role or the backend work:
+1. Define Models: You created Mongoose schemas to structure data (Users, Posts, Events).
+2. Create API Endpoints: You wrote Express routes to handle CRUD (Create, Read, Update, Delete) operations.
+3. Implement Auth: You secured the app using JWT and Password Hashing.
+4. Connect Database: You configured the MongoDB connection string and handled connection events.
+
+5. QUICK CODE SNIPPET EXPLANATION
+---------------------------------
+Example from index.js:
+
+app.use(express.json()); // Middleware to understand JSON
+app.use("/auth", authRoutes); // When user visits /auth/..., go to authRoutes
+mongoose.connect(process.env.MONGO_URI); // Connect to the database
